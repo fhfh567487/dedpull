@@ -19,7 +19,7 @@ public final class DexterClient implements ClientModInitializer {
                 "key.dexter.open_gui",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.dexter"
+                KeyBinding.Category.create(Identifier.of(MOD_ID, "main"))
         ));
         HudRenderer.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
