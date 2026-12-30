@@ -18,3 +18,6 @@ gradle build
 The distributable JAR is created in `build/libs/`.
 
 GitHub Actions builds the mod automatically on every push to `main`.
+
+## Compatibility
+The GUI uses Minecraft 1.21.11's current widget-based input handling.
