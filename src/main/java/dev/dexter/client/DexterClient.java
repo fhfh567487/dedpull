@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.option.Perspective;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -24,6 +25,10 @@ public final class DexterClient implements ClientModInitializer {
     private static final Map<String, String> MODULE_LABELS = new LinkedHashMap<>();
     private static final Path CONFIG = Path.of("config", "dexter-client.properties");
     private static KeyBinding openGuiKey;
+    private static Double originalGamma;
+    private static Integer originalFov;
+    private static Perspective originalPerspective;
+    private static boolean perspectiveApplied;
 
     static {
         String[] keys = {"fullBright","gamma","entityEsp","itemEsp","blockEsp","tracers","nametags","entityOutline",
