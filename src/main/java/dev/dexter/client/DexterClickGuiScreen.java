@@ -258,7 +258,7 @@ public final class DexterClickGuiScreen extends Screen {
                         if(inside(mx,my,cx+cw-112,rowY+8,60,22)){selectedModule=keys[idx];waitingForBind=true;return true;}
                         if(inside(mx,my,cx+cw-143,rowY+8,25,22)){selectedModule=keys[idx];tab=4;scroll=0;return true;}
                     }
-                    if(mx<cx+cw-150){toggleKey(keys[idx]);DexterClient.saveConfig();return true;}
+                    if(mx<cx+cw-150 || inside(mx,my,cx+cw-47,rowY+9,36,20)){toggleKey(keys[idx]);DexterClient.saveConfig();return true;}
                 }
             }
             if(tab==2){
