@@ -101,6 +101,7 @@ public final class DexterClickGuiScreen extends Screen {
         }
         c.drawText(textRenderer,tabSubtitle(),x+w-220,tabY+10,MUTED,false);
 
+        if(tab==3){renderSettings(c,mx,my);super.render(c,mx,my,delta);return;}
         int contentX=x+20,contentY=py+110,contentW=w-40;
         int gap=11,colW=(contentW-gap*2)/3;
         String[][] keys=tab==0?VISUAL_KEYS:tab==1?HUD_KEYS:FX_KEYS;
@@ -183,6 +184,7 @@ public final class DexterClickGuiScreen extends Screen {
             int tx=x+20+i*119;
             if(inside(mx,my,tx,tabY,112,29)){tab=i;scroll=0;return true;}
         }
+        if(tab==3){handleSettingClick(mx,my);return true;}
         int contentX=x+20,contentY=y+110,contentW=w-40,gap=11,colW=(contentW-gap*2)/3;
         String[][] keys=tab==0?VISUAL_KEYS:tab==1?HUD_KEYS:FX_KEYS;
         String[][] names=tab==0?VISUAL_NAMES:tab==1?HUD_NAMES:FX_NAMES;
@@ -199,7 +201,6 @@ public final class DexterClickGuiScreen extends Screen {
             if(inside(mx,my,cx+colW-53,ry+3,18,20)){selectedModule=key;tab=3;return true;}
             if(inside(mx,my,cx+colW-39,ry+2,36,23)||inside(mx,my,cx+5,ry-2,colW-45,27)){toggle(key);return true;}
         }
-        if(tab==3){handleSettingClick(mx,my);return true;}
         return super.mouseClicked(click,doubled);
     }
     private int cwSafe(int n){return Math.max(1,n);}
