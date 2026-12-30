@@ -128,7 +128,7 @@ public final class DexterClient implements ClientModInitializer {
     private static int readBind(String key){
         if(!Files.exists(CONFIG))return GLFW.GLFW_KEY_UNKNOWN;
         Properties p=new Properties();
-        try(Reader r=Files.newBufferedReader(CONFIG)){p.load(r);return Integer.parseInt(p.getProperty("bind."+key,"0"));}
+        try(Reader r=Files.newBufferedReader(CONFIG)){p.load(r);return Integer.parseInt(p.getProperty("bind."+key,Integer.toString(GLFW.GLFW_KEY_UNKNOWN)));}
         catch(Exception ignored){return GLFW.GLFW_KEY_UNKNOWN;}
     }
     public static Identifier id(String path){return Identifier.of(MOD_ID,path);}
