@@ -22,6 +22,36 @@ public final class DexterSettings {
     public int gammaLevel = 85, zoomLevel = 35, espRange = 64, tracerWidth = 2;
     public int particleAmount = 50, animationSpeed = 60, glowStrength = 65;
     public int viewModelX = 50, viewModelY = 50, viewModelZ = 50;
+    public int espRange = 64, tracerWidth = 2, nametagScale = 100, outlineWidth = 2;
+    public int fogDensity = 40, timeOfDay =  noon(), ambienceStrength = 60;
+    public int particleAmount = 50, animationSpeed = 60, glowStrength = 65;
+    public int handScale = 100, cameraShakeStrength = 25, motionBlurStrength = 35;
+    public int blockHighlightRange = 24, selectionBoxWidth = 2, chunkBorderWidth = 2;
+    public boolean espPlayers = true, espMobs = true, espItems = true;
+    public boolean blockDiamondOre = true, blockAncientDebris = true, blockChest = true;
+    public boolean blockSpawner = true, blockShulker = true, blockOtherOres = false;
+    public boolean tracerPlayers = true, tracerMobs = false, tracerItems = true;
+    public boolean nametagHealth = true, nametagDistance = true, nametagItems = false;
+    public boolean outlinePlayers = true, outlineMobs = true, outlineItems = false;
+    public boolean ambienceRain = false, ambienceSnow = false, ambienceParticles = true;
+    public boolean handsSwing = true, handsEquip = true, handsEating = true;
+    public boolean viewModelLeftHand = false, viewModelMirror = false;
+    public boolean fogEnabled = true, fogSky = false, fogTerrain = true;
+    public boolean skyStars = true, skySun = true, skyMoon = true;
+    public boolean removeFire = false, removeWeather = false, removePumpkin = false;
+    public boolean removeHurtCamera = false, removePortal = false, removeScoreboard = false;
+    public boolean itemEspName = true, itemEspCount = true, itemEspRarity = false;
+    public boolean hitParticlesCritical = true, hitParticlesDamage = true;
+    public boolean worldParticlesAmbient = true, worldParticlesBlock = true;
+    public boolean damageTintLowHealth = true, damageTintArmor = false;
+    public boolean cameraShakeOnDamage = true, cameraShakeOnLanding = false;
+    public boolean motionBlurInMotion = true, motionBlurInGui = false;
+    public boolean hudLogoShadow = true, hudArrayBackground = true, hudNotifications = true;
+    public boolean glowPanels = true, glowModules = false, glowHud = true;
+    public boolean menuBlurBackground = true, inventoryBlurBackground = true;
+    public boolean particlesMenu = true, particlesWorld = false;
+    public boolean compactSpacing = false, roundedCards = true, dropShadows = true;
+    private static int noon() { return 12; }
     public int accent = 0xFF9B72FF;
 
     public void load(Properties p) {
