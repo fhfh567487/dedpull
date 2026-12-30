@@ -221,55 +221,125 @@ public final class DexterClickGuiScreen extends Screen {
 
     private String[] settingFields(){
         return switch(selectedModule){
-            case "fullBright","gamma"->new String[]{"gammaLevel"};
-            case "zoom"->new String[]{"zoomLevel"};
-            case "entityEsp","itemEsp","blockEsp","tracers","nametags","entityOutline"->new String[]{"espRange","tracerWidth"};
-            case "hitParticles","worldParticles"->new String[]{"particleAmount"};
-            case "handAnimations","viewModel"->new String[]{"viewModelX","viewModelY","viewModelZ"};
-            case "glow"->new String[]{"glowStrength"};
-            case "smoothAnimations"->new String[]{"animationSpeed"};
-            default->new String[0];
+            case "fullBright","gamma" -> new String[]{"gammaLevel"};
+            case "zoom" -> new String[]{"zoomLevel"};
+            case "entityEsp" -> new String[]{"espRange","espPlayers","espMobs","espItems"};
+            case "itemEsp" -> new String[]{"espRange","itemEspName","itemEspCount","itemEspRarity"};
+            case "blockEsp" -> new String[]{"espRange","blockDiamondOre","blockAncientDebris","blockOtherOres","blockChest","blockSpawner","blockShulker"};
+            case "tracers" -> new String[]{"espRange","tracerWidth","tracerPlayers","tracerMobs","tracerItems"};
+            case "nametags" -> new String[]{"nametagScale","nametagHealth","nametagDistance","nametagItems"};
+            case "entityOutline" -> new String[]{"espRange","outlineWidth","outlinePlayers","outlineMobs","outlineItems"};
+            case "blockHighlights" -> new String[]{"blockHighlightRange"};
+            case "selectionBox" -> new String[]{"selectionBoxWidth"};
+            case "chunkBorders" -> new String[]{"chunkBorderWidth"};
+            case "weatherVisual" -> new String[]{"ambienceStrength","ambienceRain","ambienceSnow","ambienceParticles"};
+            case "customSky" -> new String[]{"skyStars","skySun","skyMoon"};
+            case "timeChanger" -> new String[]{"timeOfDay"};
+            case "fog" -> new String[]{"fogDensity","fogEnabled","fogSky","fogTerrain"};
+            case "worldParticles" -> new String[]{"particleAmount","worldParticlesAmbient","worldParticlesBlock"};
+            case "hitParticles" -> new String[]{"particleAmount","hitParticlesCritical","hitParticlesDamage"};
+            case "damageTint" -> new String[]{"damageTintLowHealth","damageTintArmor"};
+            case "handAnimations" -> new String[]{"animationSpeed","handsSwing","handsEquip","handsEating"};
+            case "viewModel" -> new String[]{"viewModelX","viewModelY","viewModelZ","handScale","viewModelLeftHand","viewModelMirror"};
+            case "cameraShake" -> new String[]{"cameraShakeStrength","cameraShakeOnDamage","cameraShakeOnLanding"};
+            case "motionBlur" -> new String[]{"motionBlurStrength","motionBlurInMotion","motionBlurInGui"};
+            case "glow" -> new String[]{"glowStrength","glowPanels","glowModules","glowHud"};
+            case "particles" -> new String[]{"particleAmount","particlesMenu","particlesWorld"};
+            case "smoothAnimations" -> new String[]{"animationSpeed"};
+            case "shadows" -> new String[]{"dropShadows"};
+            case "roundedPanels" -> new String[]{"roundedCards"};
+            case "menuBlur" -> new String[]{"menuBlurBackground"};
+            case "inventoryBlur" -> new String[]{"inventoryBlurBackground"};
+            case "watermark" -> new String[]{"hudLogoShadow"};
+            case "arrayList" -> new String[]{"hudArrayBackground"};
+            case "notifications" -> new String[]{"hudNotifications"};
+            case "hudEnabled" -> new String[]{"watermark","arrayList","coordinates","fps","ping","armorStatus"};
+            default -> new String[0];
         };
     }
+    private boolean isBool(String field){try{return DexterClient.SETTINGS.getClass().getField(field).getType()==boolean.class;}catch(Exception e){return false;}}
+    private boolean getBool(String field){try{return DexterClient.SETTINGS.getClass().getField(field).getBoolean(DexterClient.SETTINGS);}catch(Exception e){return false;}}
+    private void setBool(String field,boolean value){try{DexterClient.SETTINGS.getClass().getField(field).setBoolean(DexterClient.SETTINGS,value);DexterClient.saveConfig();}catch(Exception ignored){}}
     private String fieldLabel(String field){
         return switch(field){
             case "gammaLevel"->"Brightness";case "zoomLevel"->"Zoom FOV";case "espRange"->"Render distance";
             case "tracerWidth"->"Line width";case "particleAmount"->"Particle amount";case "viewModelX"->"X position";
             case "viewModelY"->"Y position";case "viewModelZ"->"Z position";case "glowStrength"->"Glow intensity";
-            case "animationSpeed"->"Animation speed";default->field;
+            case "animationSpeed"->"Animation speed";case "espPlayers"->"Players";case "espMobs"->"Mobs";
+            case "espItems"->"Dropped items";case "blockDiamondOre"->"Diamond ore";case "blockAncientDebris"->"Ancient debris";
+            case "blockOtherOres"->"Other ores";case "blockChest"->"Chests";case "blockSpawner"->"Spawners";
+            case "blockShulker"->"Shulker boxes";case "tracerPlayers"->"Players";case "tracerMobs"->"Mobs";
+            case "tracerItems"->"Items";case "nametagScale"->"Nametag size";case "nametagHealth"->"Show health";
+            case "nametagDistance"->"Show distance";case "nametagItems"->"Show held item";case "outlineWidth"->"Outline width";
+            case "outlinePlayers"->"Players";case "outlineMobs"->"Mobs";case "outlineItems"->"Items";
+            case "blockHighlightRange"->"Highlight range";case "selectionBoxWidth"->"Line thickness";
+            case "chunkBorderWidth"->"Border thickness";case "ambienceStrength"->"Effect strength";
+            case "ambienceRain"->"Rain";case "ambienceSnow"->"Snow";case "ambienceParticles"->"Ambient particles";
+            case "skyStars"->"Stars";case "skySun"->"Sun";case "skyMoon"->"Moon";case "timeOfDay"->"Time of day";
+            case "fogDensity"->"Fog density";case "fogEnabled"->"Enable fog";case "fogSky"->"Affect sky";
+            case "fogTerrain"->"Affect terrain";case "handsSwing"->"Swing animation";case "handsEquip"->"Equip animation";
+            case "handsEating"->"Eating animation";case "handScale"->"Hand scale";case "viewModelLeftHand"->"Left hand";
+            case "viewModelMirror"->"Mirror hands";case "cameraShakeStrength"->"Shake strength";
+            case "cameraShakeOnDamage"->"On damage";case "cameraShakeOnLanding"->"On landing";
+            case "motionBlurStrength"->"Blur strength";case "motionBlurInMotion"->"Only while moving";
+            case "motionBlurInGui"->"In menus";case "hitParticlesCritical"->"Critical hits";
+            case "hitParticlesDamage"->"Damage particles";case "worldParticlesAmbient"->"Ambient";
+            case "worldParticlesBlock"->"Block particles";case "damageTintLowHealth"->"Low health tint";
+            case "damageTintArmor"->"Armor tint";case "glowPanels"->"Panel glow";case "glowModules"->"Module glow";
+            case "glowHud"->"HUD glow";case "particlesMenu"->"Menu particles";case "particlesWorld"->"World particles";
+            case "dropShadows"->"Drop shadows";case "roundedCards"->"Rounded cards";
+            case "menuBlurBackground"->"Blur background";case "inventoryBlurBackground"->"Blur background";
+            case "hudLogoShadow"->"Logo shadow";case "hudArrayBackground"->"Array background";
+            case "hudNotifications"->"Show notifications";default->field;
         };
-    }
-    private void renderSettings(DrawContext c,int mx,int my){
-        int sx=x+20,sy=y+112,sw=w-40;
-        rounded(c,sx,sy,sw,h-160,16,0xE51A1D28);
-        c.drawTextWithShadow(textRenderer,selectedModule.replaceAll("([A-Z])"," $1"),sx+18,sy+17,WHITE);
-        c.drawText(textRenderer,"MODULE SETTINGS  /  "+DexterClient.keyName(selectedModule),sx+18,sy+34,MUTED,false);
-        String[] fields=settingFields();
-        for(int i=0;i<fields.length;i++){
-            int yy=sy+66+i*58;
-            rounded(c,sx+16,yy,sw-32,48,10,0xFF252A38);
-            c.drawText(textRenderer,fieldLabel(fields[i]),sx+29,yy+9,WHITE,false);
-            int value=getInt(fields[i]);c.drawText(textRenderer,value+"%",sx+sw-60,yy+9,DexterClient.SETTINGS.accent,false);
-            rounded(c,sx+29,yy+31,sw-58,5,3,0xFF3B3F4B);
-            rounded(c,sx+29,yy+31,Math.max(4,(sw-58)*value/100),5,3,DexterClient.SETTINGS.accent);
-        }
-        if(fields.length==0)c.drawText(textRenderer,"No extra options for this module yet.",sx+18,sy+75,MUTED,false);
-        c.drawText(textRenderer,"Click a slider to change its value  •  changes are saved",sx+18,sy+h-177,MUTED,false);
-        rounded(c,sx+sw-95,sy+13,76,23,8,0xFF2A2638);
-        c.drawText(textRenderer,"BACK",sx+sw-75,sy+21,DexterClient.SETTINGS.accent,false);
     }
     private int getInt(String field){try{return DexterClient.SETTINGS.getClass().getField(field).getInt(DexterClient.SETTINGS);}catch(Exception e){return 0;}}
     private void setInt(String field,int value){try{DexterClient.SETTINGS.getClass().getField(field).setInt(DexterClient.SETTINGS,value);DexterClient.saveConfig();}catch(Exception ignored){}}
-    private void handleSettingClick(double mx,double my){
-        int sx=x+20,sy=y+112,sw=w-40;
-        if(inside(mx,my,sx+sw-95,sy+13,76,23)){tab=0;return;}
+    private void renderSettings(DrawContext c,int mx,int my){
+        int sx=x+20,sy=y+112,sw=w-40,sh=h-160;
+        rounded(c,sx,sy,sw,sh,16,0xE51A1D28);
+        c.drawTextWithShadow(textRenderer,selectedModule.replaceAll("([A-Z])"," $1"),sx+18,sy+17,WHITE);
+        c.drawText(textRenderer,"MODULE SETTINGS  /  "+DexterClient.keyName(selectedModule),sx+18,sy+34,MUTED,false);
+        rounded(c,sx+sw-95,sy+13,76,23,8,0xFF2A2638);
+        c.drawText(textRenderer,"BACK",sx+sw-75,sy+21,DexterClient.SETTINGS.accent,false);
         String[] fields=settingFields();
-        for(int i=0;i<fields.length;i++){
-            int yy=sy+66+i*58;
-            if(inside(mx,my,sx+16,yy,sw-32,48)){
-                int v=Math.max(0,Math.min(100,(int)((mx-(sx+29))/(double)(sw-58)*100)));
-                setInt(fields[i],v);return;
+        int listTop=sy+57, rowH=30, visible=Math.max(1,(sh-72)/rowH);
+        int maxScroll=Math.max(0,fields.length-visible);
+        scroll=Math.max(0,Math.min(scroll,maxScroll));
+        for(int i=scroll;i<Math.min(fields.length,scroll+visible);i++){
+            int yy=listTop+(i-scroll)*rowH;
+            boolean bool=isBool(fields[i]);
+            rounded(c,sx+14,yy,sw-28,rowH-3,8,0xFF252A38);
+            c.drawText(textRenderer,fieldLabel(fields[i]),sx+26,yy+9,bool?SOFT:WHITE,false);
+            if(bool){
+                boolean on=getBool(fields[i]);int tx=sx+sw-57;
+                rounded(c,tx,yy+6,30,15,8,on?DexterClient.SETTINGS.accent:0xFF3B3F4B);
+                rounded(c,on?tx+16:tx+2,yy+8,11,11,6,0xFFF4F2F8);
+            }else{
+                int val=getInt(fields[i]);String suffix=fields[i].equals("timeOfDay")?":00":(fields[i].equals("espRange")||fields[i].equals("blockHighlightRange")?" blocks":"%");
+                c.drawText(textRenderer,(fields[i].equals("timeOfDay")?String.format(java.util.Locale.ROOT,"%02d",val):Integer.toString(val))+suffix,sx+sw-92,yy+9,DexterClient.SETTINGS.accent,false);
+                int barX=sx+26,barW=sw-125;
+                rounded(c,barX,yy+23,barW,3,2,0xFF3B3F4B);
+                rounded(c,barX,yy+23,Math.max(3,barW*Math.max(0,Math.min(100,val))/100),3,2,DexterClient.SETTINGS.accent);
             }
+        }
+        if(fields.length==0)c.drawText(textRenderer,"No settings available.",sx+18,sy+75,MUTED,false);
+        if(fields.length>visible)c.drawText(textRenderer,"SCROLL  •  "+(scroll+1)+"-"+Math.min(fields.length,scroll+visible)+" / "+fields.length,sx+18,sy+sh-16,MUTED,false);
+        else c.drawText(textRenderer,"Changes are saved automatically",sx+18,sy+sh-16,MUTED,false);
+    }
+    private void handleSettingClick(double mx,double my){
+        int sx=x+20,sy=y+112,sw=w-40,sh=h-160;
+        if(inside(mx,my,sx+sw-95,sy+13,76,23)){tab=0;scroll=0;return;}
+        String[] fields=settingFields();int listTop=sy+57,rowH=30,visible=Math.max(1,(sh-72)/rowH);
+        for(int i=scroll;i<Math.min(fields.length,scroll+visible);i++){
+            int yy=listTop+(i-scroll)*rowH;
+            if(!inside(mx,my,sx+14,yy,sw-28,rowH-3))continue;
+            String field=fields[i];
+            if(isBool(field)){setBool(field,!getBool(field));return;}
+            int max=field.equals("timeOfDay")?23:(field.equals("zoomLevel")?110:(field.equals("espRange")?128:100));
+            int barX=sx+26,barW=sw-125;
+            int value=Math.max(0,Math.min(max,(int)((mx-barX)/(double)Math.max(1,barW)*max)));
+            setInt(field,value);return;
         }
     }
     @Override public boolean shouldPause(){return false;}
