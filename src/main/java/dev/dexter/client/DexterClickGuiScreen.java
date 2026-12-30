@@ -102,28 +102,28 @@ public final class DexterClickGuiScreen extends Screen {
     }
 
     private void renderVisuals(DrawContext c, int cx, int cy, int cw, int mx, int my) {
-        card(c, cx, cy, cw, 72, "Array List", "Animated list of enabled visual modules", DexterClient.SETTINGS.arrayList, mx, my, "array");
-        card(c, cx, cy + 82, cw, 72, "Potion Effects", "Compact active effect indicators", DexterClient.SETTINGS.potionEffects, mx, my, "potions");
-        card(c, cx, cy + 164, cw, 72, "Keystrokes", "Minimal keyboard and mouse display", DexterClient.SETTINGS.keystrokes, mx, my, "keys");
-        card(c, cx, cy + 246, cw, 72, "Crosshair", "Custom crosshair styling", DexterClient.SETTINGS.crosshair, mx, my, "cross");
+        card(c, cx, cy, cw, 62, "Array List", "Animated list of enabled visual modules", DexterClient.SETTINGS.arrayList, mx, my, "array");
+        card(c, cx, cy + 70, cw, 62, "Potion Effects", "Compact active effect indicators", DexterClient.SETTINGS.potionEffects, mx, my, "potions");
+        card(c, cx, cy + 140, cw, 62, "Keystrokes", "Minimal keyboard and mouse display", DexterClient.SETTINGS.keystrokes, mx, my, "keys");
+        card(c, cx, cy + 210, cw, 62, "Crosshair", "Custom crosshair styling", DexterClient.SETTINGS.crosshair, mx, my, "cross");
     }
 
     private void renderHud(DrawContext c, int cx, int cy, int cw, int mx, int my) {
-        card(c, cx, cy, cw, 54, "HUD Overlay", "Master switch for the on-screen interface", DexterClient.SETTINGS.hudEnabled, mx, my, "hud");
-        card(c, cx, cy + 64, cw, 54, "Watermark", "Dexter branding and client status", DexterClient.SETTINGS.watermark, mx, my, "watermark");
-        card(c, cx, cy + 128, cw, 54, "Coordinates", "Player position with clean typography", DexterClient.SETTINGS.coordinates, mx, my, "coords");
-        card(c, cx, cy + 192, cw, 54, "FPS Counter", "Live frame-rate indicator", DexterClient.SETTINGS.fps, mx, my, "fps");
-        card(c, cx, cy + 256, cw, 54, "Armor Status", "Armor value indicator", DexterClient.SETTINGS.armorStatus, mx, my, "armor");
+        card(c, cx, cy, cw, 46, "HUD Overlay", "Master switch for the on-screen interface", DexterClient.SETTINGS.hudEnabled, mx, my, "hud");
+        card(c, cx, cy + 52, cw, 46, "Watermark", "Dexter branding and client status", DexterClient.SETTINGS.watermark, mx, my, "watermark");
+        card(c, cx, cy + 104, cw, 46, "Coordinates", "Player position with clean typography", DexterClient.SETTINGS.coordinates, mx, my, "coords");
+        card(c, cx, cy + 156, cw, 46, "FPS Counter", "Live frame-rate indicator", DexterClient.SETTINGS.fps, mx, my, "fps");
+        card(c, cx, cy + 208, cw, 46, "Armor Status", "Armor value indicator", DexterClient.SETTINGS.armorStatus, mx, my, "armor");
     }
 
     private void renderInterface(DrawContext c, int cx, int cy, int cw, int mx, int my) {
         option(c, cx, cy, cw, "Background blur", "Layered translucent panels", DexterClient.SETTINGS.blur, mx, my, "blur");
-        option(c, cx, cy + 51, cw, "Glow effects", "Soft accent lighting around active UI", DexterClient.SETTINGS.glow, mx, my, "glow");
-        option(c, cx, cy + 102, cw, "Ambient particles", "Subtle floating particles in the background", DexterClient.SETTINGS.particles, mx, my, "particles");
-        option(c, cx, cy + 153, cw, "Smooth animations", "Ease transitions and hover states", DexterClient.SETTINGS.smoothAnimations, mx, my, "smooth");
-        option(c, cx, cy + 204, cw, "Compact layout", "Reduce spacing between visual elements", DexterClient.SETTINGS.compactMode, mx, my, "compact");
-        slider(c, cx, cy + 270, cw, "Glow intensity", DexterClient.SETTINGS.glowStrength, mx, my, true);
-        slider(c, cx, cy + 316, cw, "Animation speed", DexterClient.SETTINGS.animationSpeed, mx, my, false);
+        option(c, cx, cy + 43, cw, "Glow effects", "Soft accent lighting around active UI", DexterClient.SETTINGS.glow, mx, my, "glow");
+        option(c, cx, cy + 86, cw, "Ambient particles", "Subtle floating particles in the background", DexterClient.SETTINGS.particles, mx, my, "particles");
+        option(c, cx, cy + 129, cw, "Smooth animations", "Ease transitions and hover states", DexterClient.SETTINGS.smoothAnimations, mx, my, "smooth");
+        option(c, cx, cy + 172, cw, "Compact layout", "Reduce spacing between visual elements", DexterClient.SETTINGS.compactMode, mx, my, "compact");
+        slider(c, cx, cy + 220, cw, "Glow intensity", DexterClient.SETTINGS.glowStrength, mx, my, true);
+        slider(c, cx, cy + 263, cw, "Animation speed", DexterClient.SETTINGS.animationSpeed, mx, my, false);
     }
 
     private void renderTheme(DrawContext c, int cx, int cy, int cw, int mx, int my) {
@@ -237,30 +237,30 @@ public final class DexterClickGuiScreen extends Screen {
         }
         int cx = x + 164, cw = w - 184, cy = y + 112;
         if (tab == 0) {
-            if (inside(mx,my,cx,cy,cw,72)) DexterClient.SETTINGS.arrayList = !DexterClient.SETTINGS.arrayList;
-            else if (inside(mx,my,cx,cy+82,cw,72)) DexterClient.SETTINGS.potionEffects = !DexterClient.SETTINGS.potionEffects;
-            else if (inside(mx,my,cx,cy+164,cw,72)) DexterClient.SETTINGS.keystrokes = !DexterClient.SETTINGS.keystrokes;
-            else if (inside(mx,my,cx,cy+246,cw,72)) DexterClient.SETTINGS.crosshair = !DexterClient.SETTINGS.crosshair;
+            if (inside(mx,my,cx,cy,cw,62)) DexterClient.SETTINGS.arrayList = !DexterClient.SETTINGS.arrayList;
+            else if (inside(mx,my,cx,cy+70,cw,62)) DexterClient.SETTINGS.potionEffects = !DexterClient.SETTINGS.potionEffects;
+            else if (inside(mx,my,cx,cy+140,cw,62)) DexterClient.SETTINGS.keystrokes = !DexterClient.SETTINGS.keystrokes;
+            else if (inside(mx,my,cx,cy+210,cw,62)) DexterClient.SETTINGS.crosshair = !DexterClient.SETTINGS.crosshair;
             else return super.mouseClicked(click, doubled);
             return true;
         }
         if (tab == 1) {
-            if (inside(mx,my,cx,cy,cw,54)) DexterClient.SETTINGS.hudEnabled = !DexterClient.SETTINGS.hudEnabled;
-            else if (inside(mx,my,cx,cy+64,cw,54)) DexterClient.SETTINGS.watermark = !DexterClient.SETTINGS.watermark;
-            else if (inside(mx,my,cx,cy+128,cw,54)) DexterClient.SETTINGS.coordinates = !DexterClient.SETTINGS.coordinates;
-            else if (inside(mx,my,cx,cy+192,cw,54)) DexterClient.SETTINGS.fps = !DexterClient.SETTINGS.fps;
-            else if (inside(mx,my,cx,cy+256,cw,54)) DexterClient.SETTINGS.armorStatus = !DexterClient.SETTINGS.armorStatus;
+            if (inside(mx,my,cx,cy,cw,46)) DexterClient.SETTINGS.hudEnabled = !DexterClient.SETTINGS.hudEnabled;
+            else if (inside(mx,my,cx,cy+52,cw,46)) DexterClient.SETTINGS.watermark = !DexterClient.SETTINGS.watermark;
+            else if (inside(mx,my,cx,cy+104,cw,46)) DexterClient.SETTINGS.coordinates = !DexterClient.SETTINGS.coordinates;
+            else if (inside(mx,my,cx,cy+156,cw,46)) DexterClient.SETTINGS.fps = !DexterClient.SETTINGS.fps;
+            else if (inside(mx,my,cx,cy+208,cw,46)) DexterClient.SETTINGS.armorStatus = !DexterClient.SETTINGS.armorStatus;
             else return super.mouseClicked(click, doubled);
             return true;
         }
         if (tab == 2) {
             if (inside(mx,my,cx,cy,cw,44)) DexterClient.SETTINGS.blur = !DexterClient.SETTINGS.blur;
-            else if (inside(mx,my,cx,cy+51,cw,44)) DexterClient.SETTINGS.glow = !DexterClient.SETTINGS.glow;
-            else if (inside(mx,my,cx,cy+102,cw,44)) DexterClient.SETTINGS.particles = !DexterClient.SETTINGS.particles;
-            else if (inside(mx,my,cx,cy+153,cw,44)) DexterClient.SETTINGS.smoothAnimations = !DexterClient.SETTINGS.smoothAnimations;
-            else if (inside(mx,my,cx,cy+204,cw,44)) DexterClient.SETTINGS.compactMode = !DexterClient.SETTINGS.compactMode;
-            else if (inside(mx,my,cx,cy+270,cw,40)) DexterClient.SETTINGS.glowStrength = valueFromMouse(mx,cx,cw);
-            else if (inside(mx,my,cx,cy+316,cw,40)) DexterClient.SETTINGS.animationSpeed = valueFromMouse(mx,cx,cw);
+            else if (inside(mx,my,cx,cy+43,cw,39)) DexterClient.SETTINGS.glow = !DexterClient.SETTINGS.glow;
+            else if (inside(mx,my,cx,cy+86,cw,39)) DexterClient.SETTINGS.particles = !DexterClient.SETTINGS.particles;
+            else if (inside(mx,my,cx,cy+129,cw,39)) DexterClient.SETTINGS.smoothAnimations = !DexterClient.SETTINGS.smoothAnimations;
+            else if (inside(mx,my,cx,cy+172,cw,39)) DexterClient.SETTINGS.compactMode = !DexterClient.SETTINGS.compactMode;
+            else if (inside(mx,my,cx,cy+220,cw,40)) DexterClient.SETTINGS.glowStrength = valueFromMouse(mx,cx,cw);
+            else if (inside(mx,my,cx,cy+263,cw,40)) DexterClient.SETTINGS.animationSpeed = valueFromMouse(mx,cx,cw);
             else return super.mouseClicked(click, doubled);
             return true;
         }
@@ -282,10 +282,10 @@ public final class DexterClickGuiScreen extends Screen {
     public boolean mouseDragged(Click click, double offsetX, double offsetY) {
         if (tab == 2) {
             int cx = x + 164, cw = w - 184, cy = y + 112;
-            if (inside(click.x(), click.y(), cx, cy + 270, cw, 40)) {
+            if (inside(click.x(), click.y(), cx, cy + 220, cw, 40)) {
                 DexterClient.SETTINGS.glowStrength = valueFromMouse(click.x(), cx, cw); return true;
             }
-            if (inside(click.x(), click.y(), cx, cy + 316, cw, 40)) {
+            if (inside(click.x(), click.y(), cx, cy + 263, cw, 40)) {
                 DexterClient.SETTINGS.animationSpeed = valueFromMouse(click.x(), cx, cw); return true;
             }
         }
