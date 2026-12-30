@@ -290,18 +290,46 @@ public final class DexterClickGuiScreen extends Screen {
         rounded(c,bx,by,25,22,5,inside(mx,my,bx,by,25,22)?0xFF393349:0xFF252936);
         c.drawText(textRenderer,"⚙",bx+7,by+6,DexterClient.SETTINGS.accent,false);
     }
+    private String[] moduleSettingFields(){
+        return switch(selectedModule){
+            case "fullBright","gamma" -> new String[]{"gammaLevel"};
+            case "zoom" -> new String[]{"zoomLevel"};
+            case "entityEsp","itemEsp","blockEsp","tracers","nametags","entityOutline" -> new String[]{"espRange","tracerWidth"};
+            case "hitParticles","worldParticles" -> new String[]{"particleAmount"};
+            case "handAnimations","viewModel" -> new String[]{"viewModelX","viewModelY","viewModelZ"};
+            case "glow" -> new String[]{"glowStrength"};
+            case "smoothAnimations" -> new String[]{"animationSpeed"};
+            default -> new String[0];
+        };
+    }
+    private String settingLabel(String field){
+        return switch(field){
+            case "gammaLevel" -> "Brightness";
+            case "zoomLevel" -> "Zoom FOV";
+            case "espRange" -> "Render distance";
+            case "tracerWidth" -> "Tracer width";
+            case "particleAmount" -> "Particle amount";
+            case "viewModelX" -> "Item X position";
+            case "viewModelY" -> "Item Y position";
+            case "viewModelZ" -> "Item Z position";
+            case "glowStrength" -> "Glow intensity";
+            case "animationSpeed" -> "Animation speed";
+            default -> field;
+        };
+    }
     private void renderModuleSettings(DrawContext c,int cx,int top,int cw){
         String label=selectedModule.replaceAll("([A-Z])"," $1");
         c.drawTextWithShadow(textRenderer,label,cx,top,WHITE);
         c.drawText(textRenderer,"MODULE OPTIONS  /  KEY: "+DexterClient.keyName(selectedModule),cx,top+17,MUTED,false);
-        int yy=top+43;
-        String[] names={"Gamma level","Zoom strength","ESP render distance","Tracer width","Particle amount"};
-        String[] fields={"gammaLevel","zoomLevel","espRange","tracerWidth","particleAmount"};
-        for(int i=0;i<fields.length;i++){
-            int v=getInt(fields[i]);
-            slider(c,cx,yy+i*48,cw,names[i],v);
+        String[] fields=moduleSettingFields();
+        if(fields.length==0){
+            c.drawText(textRenderer,"No additional options for this module.",cx,top+54,MUTED,false);
+            c.drawText(textRenderer,"Use the switch or assigned key to toggle it.",cx,top+70,MUTED,false);
+            return;
         }
-        c.drawText(textRenderer,"Changes are saved automatically.",cx,yy+5*48+8,MUTED,false);
+        int yy=top+43;
+        for(int i=0;i<fields.length;i++) slider(c,cx,yy+i*48,cw,settingLabel(fields[i]),getInt(fields[i]));
+        c.drawText(textRenderer,"Changes are saved automatically.",cx,yy+fields.length*48+8,MUTED,false);
     }
     private int getInt(String field){
         try{return DexterClient.SETTINGS.getClass().getField(field).getInt(DexterClient.SETTINGS);}catch(Exception e){return 0;}
@@ -311,9 +339,9 @@ public final class DexterClickGuiScreen extends Screen {
     }
     private void handleModuleSettingsClick(double mx,double my){
         int cx=x+164,cw=w-184,top=y+108,yy=top+43;
-        if(!inside(mx,my,cx,top+43,cw,5*48))return;
+        String[] fields=moduleSettingFields();
+        if(!inside(mx,my,cx,top+43,cw,Math.max(1,fields.length)*48))return;
         int idx=(int)((my-yy)/48);
-        String[] fields={"gammaLevel","zoomLevel","espRange","tracerWidth","particleAmount"};
         if(idx>=0&&idx<fields.length)setInt(fields[idx],value(mx,cx,cw));
     }
     @Override public boolean mouseScrolled(double mx,double my,double horizontal,double vertical){
