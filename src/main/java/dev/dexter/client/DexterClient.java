@@ -23,6 +23,7 @@ public final class DexterClient implements ClientModInitializer {
     public static final DexterSettings SETTINGS = new DexterSettings();
     private static final Map<String, KeyBinding> MODULE_BINDS = new LinkedHashMap<>();
     private static final Map<String, String> MODULE_LABELS = new LinkedHashMap<>();
+    private static final Map<String, Integer> BIND_CODES = new LinkedHashMap<>();
     private static final Path CONFIG = Path.of("config", "dexter-client.properties");
     private static KeyBinding openGuiKey;
     private static Double originalGamma;
@@ -47,6 +48,7 @@ public final class DexterClient implements ClientModInitializer {
                 InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,category));
         for(String key:MODULE_LABELS.keySet()) {
             int code=readBind(key);
+            BIND_CODES.put(key,code);
             KeyBinding binding=KeyBindingHelper.registerKeyBinding(new KeyBinding(
                     "key.dexter.module."+key,InputUtil.Type.KEYSYM,code,category));
             MODULE_BINDS.put(key,binding);
@@ -93,17 +95,18 @@ public final class DexterClient implements ClientModInitializer {
     }
 
     public static Map<String,KeyBinding> moduleBindings(){ return MODULE_BINDS; }
-    public static int bindingCode(String key){ KeyBinding b=MODULE_BINDS.get(key); return b==null?GLFW.GLFW_KEY_UNKNOWN:b.getDefaultKey().getCode()==-1?b.getBoundKey().getCode():b.getBoundKey().getCode(); }
+    public static int bindingCode(String key){ return BIND_CODES.getOrDefault(key,GLFW.GLFW_KEY_UNKNOWN); }
     public static void setBinding(String key,int keyCode,int scanCode){
         KeyBinding b=MODULE_BINDS.get(key);
         if(b==null)return;
-        b.setBoundKey(InputUtil.fromKeyCode(keyCode,scanCode));
+        b.setBoundKey(InputUtil.fromKeyCode(new net.minecraft.client.input.KeyInput(keyCode,scanCode,0)));
+        BIND_CODES.put(key,keyCode);
         KeyBinding.updateKeysByCode();
         saveConfig();
     }
     public static String keyName(String key){
         KeyBinding b=MODULE_BINDS.get(key);
-        return b==null?"NONE":b.getBoundKey().getLocalizedText().getString();
+        return b==null?"NONE":b.getBoundKeyLocalizedText().getString();
     }
     public static void toggleSetting(String key){
         try {
@@ -116,7 +119,7 @@ public final class DexterClient implements ClientModInitializer {
             Files.createDirectories(CONFIG.getParent());
             Properties p=new Properties();
             SETTINGS.store(p);
-            for(var e:MODULE_BINDS.entrySet()) p.setProperty("bind."+e.getKey(),Integer.toString(e.getValue().getBoundKey().getCode()));
+            for(var e:MODULE_BINDS.entrySet()) p.setProperty("bind."+e.getKey(),Integer.toString(BIND_CODES.getOrDefault(e.getKey(),GLFW.GLFW_KEY_UNKNOWN)));
             try(Writer w=Files.newBufferedWriter(CONFIG)){p.store(w,"Professional Dexter Client settings");}
         }catch(IOException ignored){}
     }
