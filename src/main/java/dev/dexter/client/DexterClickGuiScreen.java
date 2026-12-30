@@ -124,8 +124,6 @@ public final class DexterClickGuiScreen extends Screen {
             toggle(c,cx+cw-47,yy+9,on);
             bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);
             settingsButton(c,cx+cw-143,yy+8,mx,my);
-            bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);
-            settingsButton(c,cx+cw-143,yy+8,mx,my);
         }
         if(max>0){
             int trackX=cx+cw-3, trackH=bottom-top;
