@@ -36,13 +36,32 @@ public final class DexterClickGuiScreen extends Screen {
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         // A darkened, softly layered backdrop keeps the menu readable over the world.
         ctx.fillGradient(0, 0, width, height, 0xA9000000, 0xD9000000);
-        float appear = Math.min(1.0f, (System.currentTimeMillis() - openedAt) / 220.0f);
+        long elapsed = System.currentTimeMillis() - openedAt;
+        int duration = 500 - DexterClient.SETTINGS.animationSpeed * 4;
+        float raw = Math.min(1.0f, elapsed / (float)Math.max(80, duration));
+        float appear = DexterClient.SETTINGS.smoothAnimations ? raw * raw * (3.0f - 2.0f * raw) : 1.0f;
         int lift = (int)((1.0f - appear) * 9.0f);
         int py = y + lift;
 
+        if (DexterClient.SETTINGS.glow) {
+            int alpha = Math.max(8, DexterClient.SETTINGS.glowStrength * 2);
+            int glowColor = (alpha << 24) | (DexterClient.SETTINGS.accent & 0x00FFFFFF);
+            for (int i = 7; i >= 1; i--) {
+                rounded(ctx, x - i * 2, py - i, w + i * 4, h + i * 2, 18 + i, glowColor);
+            }
+        }
+        if (DexterClient.SETTINGS.particles) {
+            long t = System.currentTimeMillis() / 35L;
+            for (int i = 0; i < 18; i++) {
+                int px = x + 12 + Math.floorMod((int)(i * 97 + t * (i % 3 + 1)), Math.max(1, w - 24));
+                int pyy = py + 8 + Math.floorMod((int)(i * 53 + t * (i % 4 + 1)), Math.max(1, h - 16));
+                ctx.fill(px, pyy, px + 2, pyy + 2, 0x558F82B8);
+            }
+        }
         shadow(ctx, x, py, w, h, 14);
         rounded(ctx, x, py, w, h, 12, BG);
-        rounded(ctx, x + 1, py + 1, w - 2, h - 2, 11, 0xF70D0F17);
+        rounded(ctx, x + 1, py + 1, w - 2, h - 2, 11,
+                DexterClient.SETTINGS.blur ? 0xE90D0F17 : 0xFF10131C);
 
         // Accent rail and header
         rounded(ctx, x + 1, py + 1, 4, h - 2, 2, DexterClient.SETTINGS.accent);
@@ -117,7 +136,7 @@ public final class DexterClickGuiScreen extends Screen {
     }
 
     private void renderInterface(DrawContext c, int cx, int cy, int cw, int mx, int my) {
-        option(c, cx, cy, cw, "Background blur", "Layered translucent panels", DexterClient.SETTINGS.blur, mx, my, "blur");
+        option(c, cx, cy, cw, "Glass backdrop", "Layered translucent panel treatment", DexterClient.SETTINGS.blur, mx, my, "blur");
         option(c, cx, cy + 43, cw, "Glow effects", "Soft accent lighting around active UI", DexterClient.SETTINGS.glow, mx, my, "glow");
         option(c, cx, cy + 86, cw, "Ambient particles", "Subtle floating particles in the background", DexterClient.SETTINGS.particles, mx, my, "particles");
         option(c, cx, cy + 129, cw, "Smooth animations", "Ease transitions and hover states", DexterClient.SETTINGS.smoothAnimations, mx, my, "smooth");
