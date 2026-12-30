@@ -135,14 +135,20 @@ public final class DexterClickGuiScreen extends Screen {
         renderSimpleList(c,cx,top,cw,mx,my,names,keys,desc);
     }
     private void renderEffects(DrawContext c,int cx,int top,int cw,int mx,int my){
-        String[] names={"Inventory blur","Menu blur","Glow effects","Ambient particles","Smooth animations","Compact layout","Panel shadows","Rounded panels"};
+        String[] names={"Inventory blur","Menu blur","Glow effects","Ambient particles","Smooth animations","Compact layout","Panel shadows","Rounded panels","Glow intensity","Animation speed"};
         String[] keys={"inventoryBlur","menuBlur","glow","particles","smoothAnimations","compactMode","shadows","roundedPanels"};
         String[] desc={"Blur behind inventory screens","Blur behind menus","Accent lighting around panels","Floating background particles","Ease transitions and hover states","Reduce interface spacing","Soft panel depth","Rounded card corners"};
-        renderSimpleList(c,cx,top,cw,mx,my,names,keys,desc);
-        int y0=top+8*43+4;
-        if(y0+120<top+250){
-            slider(c,cx,y0,cw,"Glow intensity",DexterClient.SETTINGS.glowStrength);
-            slider(c,cx,y0+43,cw,"Animation speed",DexterClient.SETTINGS.animationSpeed);
+        int bottom=y+h-39,rowH=43,visible=Math.max(1,(bottom-top)/rowH),max=Math.max(0,names.length-visible);
+        scroll=Math.max(0,Math.min(scroll,max));
+        for(int n=scroll;n<Math.min(names.length,scroll+visible+1);n++){
+            int yy=top+(n-scroll)*rowH;if(yy+38>bottom)break;
+            if(n<8){
+                rounded(c,cx,yy,cw,38,7,inside(mx,my,cx,yy,cw,38)?0xFF252A38:CARD);
+                c.drawTextWithShadow(textRenderer,names[n],cx+12,yy+6,WHITE);
+                c.drawText(textRenderer,desc[n],cx+12,yy+21,MUTED,false);
+                toggle(c,cx+cw-47,yy+9,get(keys[n]));
+            }else if(n==8) slider(c,cx,yy,cw,names[n],DexterClient.SETTINGS.glowStrength);
+            else slider(c,cx,yy,cw,names[n],DexterClient.SETTINGS.animationSpeed);
         }
     }
     private void renderSimpleList(DrawContext c,int cx,int top,int cw,int mx,int my,String[] names,String[] keys,String[] desc){
@@ -238,9 +244,9 @@ public final class DexterClickGuiScreen extends Screen {
                 if(idx>=0&&idx<keys.length){toggleKey(keys[idx]);return true;}
             }
             if(tab==2){
-                int sy=top+8*43+4;
-                if(inside(mx,my,cx,sy,cw,38)){DexterClient.SETTINGS.glowStrength=value(mx,cx,cw);return true;}
-                if(inside(mx,my,cx,sy+43,cw,38)){DexterClient.SETTINGS.animationSpeed=value(mx,cx,cw);return true;}
+                int idx=scroll+(int)((my-top)/43);
+                if(idx==8&&inside(mx,my,cx,top+(idx-scroll)*43,cw,38)){DexterClient.SETTINGS.glowStrength=value(mx,cx,cw);return true;}
+                if(idx==9&&inside(mx,my,cx,top+(idx-scroll)*43,cw,38)){DexterClient.SETTINGS.animationSpeed=value(mx,cx,cw);return true;}
             }
         }
         if(tab==3){int[] colors={0xFF9B72FF,0xFF65A9FF,0xFF55D6B0,0xFFFFB45E,0xFFFF6F91,0xFFE7E9F2};int cell=Math.max(48,cw/6);
