@@ -8,32 +8,100 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Properties;
+
 public final class DexterClient implements ClientModInitializer {
     public static final String MOD_ID = "dexter";
     public static final DexterSettings SETTINGS = new DexterSettings();
+    private static final Map<String, KeyBinding> MODULE_BINDS = new LinkedHashMap<>();
+    private static final Map<String, String> MODULE_LABELS = new LinkedHashMap<>();
+    private static final Path CONFIG = Path.of("config", "dexter-client.properties");
     private static KeyBinding openGuiKey;
 
-    @Override
-    public void onInitializeClient() {
-        openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.dexter.open_gui",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
-                KeyBinding.Category.create(Identifier.of(MOD_ID, "main"))
-        ));
+    static {
+        String[] keys = {"fullBright","gamma","entityEsp","itemEsp","blockEsp","tracers","nametags","entityOutline",
+            "damageTint","hitParticles","worldParticles","weatherVisual","customSky","timeChanger","fog","chunkBorders",
+            "blockHighlights","selectionBox","handAnimations","viewModel","motionBlur","cameraShake","zoom","thirdPerson",
+            "hudEnabled","watermark","coordinates","fps","armorStatus","arrayList","potionEffects","keystrokes",
+            "crosshair","notifications","ping","speed","biome","direction","clock","durability",
+            "inventoryBlur","menuBlur","glow","particles","smoothAnimations","compactMode","shadows","roundedPanels"};
+        for(String key:keys) MODULE_LABELS.put(key,key);
+    }
+
+    @Override public void onInitializeClient() {
+        loadConfig();
+        var category=KeyBinding.Category.create(Identifier.of(MOD_ID,"main"));
+        openGuiKey=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.dexter.open_gui",
+                InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,category));
+        for(String key:MODULE_LABELS.keySet()) {
+            int code=readBind(key);
+            KeyBinding binding=KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                    "key.dexter.module."+key,InputUtil.Type.KEYSYM,code,category));
+            MODULE_BINDS.put(key,binding);
+        }
         HudRenderer.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (openGuiKey.wasPressed()) {
-                if (client.currentScreen == null) {
-                    client.setScreen(new DexterClickGuiScreen());
-                } else if (client.currentScreen instanceof DexterClickGuiScreen) {
-                    client.setScreen(null);
+            while(openGuiKey.wasPressed()) {
+                if(client.currentScreen==null) client.setScreen(new DexterClickGuiScreen());
+                else if(client.currentScreen instanceof DexterClickGuiScreen) client.setScreen(null);
+            }
+            for(var entry:MODULE_BINDS.entrySet()) {
+                while(entry.getValue().wasPressed()) {
+                    toggleSetting(entry.getKey());
+                    saveConfig();
                 }
+            }
+            if(client.player!=null) {
+                if(SETTINGS.fullBright || SETTINGS.gamma) client.options.getGamma().setValue(Math.max(client.options.getGamma().getValue(),SETTINGS.gammaLevel/100.0));
             }
         });
     }
 
-    public static Identifier id(String path) {
-        return Identifier.of(MOD_ID, path);
+    public static Map<String,KeyBinding> moduleBindings(){ return MODULE_BINDS; }
+    public static int bindingCode(String key){ KeyBinding b=MODULE_BINDS.get(key); return b==null?GLFW.GLFW_KEY_UNKNOWN:b.getDefaultKey().getCode()==-1?b.getBoundKey().getCode():b.getBoundKey().getCode(); }
+    public static void setBinding(String key,int keyCode,int scanCode){
+        KeyBinding b=MODULE_BINDS.get(key);
+        if(b==null)return;
+        b.setBoundKey(InputUtil.fromKeyCode(keyCode,scanCode));
+        KeyBinding.updateKeysByCode();
+        saveConfig();
     }
+    public static String keyName(String key){
+        KeyBinding b=MODULE_BINDS.get(key);
+        return b==null?"NONE":b.getBoundKey().getLocalizedText().getString();
+    }
+    public static void toggleSetting(String key){
+        try {
+            var f=SETTINGS.getClass().getField(key);
+            if(f.getType()==boolean.class) f.setBoolean(SETTINGS,!f.getBoolean(SETTINGS));
+        } catch(ReflectiveOperationException ignored){}
+    }
+    public static void saveConfig(){
+        try{
+            Files.createDirectories(CONFIG.getParent());
+            Properties p=new Properties();
+            SETTINGS.store(p);
+            for(var e:MODULE_BINDS.entrySet()) p.setProperty("bind."+e.getKey(),Integer.toString(e.getValue().getBoundKey().getCode()));
+            try(Writer w=Files.newBufferedWriter(CONFIG)){p.store(w,"Professional Dexter Client settings");}
+        }catch(IOException ignored){}
+    }
+    private static void loadConfig(){
+        if(!Files.exists(CONFIG))return;
+        Properties p=new Properties();
+        try(Reader r=Files.newBufferedReader(CONFIG)){p.load(r);SETTINGS.load(p);}catch(IOException ignored){}
+    }
+    private static int readBind(String key){
+        if(!Files.exists(CONFIG))return GLFW.GLFW_KEY_UNKNOWN;
+        Properties p=new Properties();
+        try(Reader r=Files.newBufferedReader(CONFIG)){p.load(r);return Integer.parseInt(p.getProperty("bind."+key,"0"));}
+        catch(Exception ignored){return GLFW.GLFW_KEY_UNKNOWN;}
+    }
+    public static Identifier id(String path){return Identifier.of(MOD_ID,path);}
 }
