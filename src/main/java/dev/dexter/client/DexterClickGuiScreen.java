@@ -150,6 +150,8 @@ public final class DexterClickGuiScreen extends Screen {
                 c.drawTextWithShadow(textRenderer,names[n],cx+12,yy+6,WHITE);
                 c.drawText(textRenderer,desc[n],cx+12,yy+21,MUTED,false);
                 toggle(c,cx+cw-47,yy+9,get(keys[n]));
+                bindButton(c,cx+cw-112,yy+8,keys[n],mx,my);
+                settingsButton(c,cx+cw-143,yy+8,mx,my);
             }else if(n==8) slider(c,cx,yy,cw,names[n],DexterClient.SETTINGS.glowStrength);
             else slider(c,cx,yy,cw,names[n],DexterClient.SETTINGS.animationSpeed);
         }
@@ -164,6 +166,8 @@ public final class DexterClickGuiScreen extends Screen {
             c.drawTextWithShadow(textRenderer,names[n],cx+12,yy+6,WHITE);
             c.drawText(textRenderer,desc[n],cx+12,yy+21,MUTED,false);
             toggle(c,cx+cw-47,yy+9,on);
+            bindButton(c,cx+cw-112,yy+8,keys[n],mx,my);
+            settingsButton(c,cx+cw-143,yy+8,mx,my);
         }
     }
     private void renderTheme(DrawContext c,int cx,int cy,int cw){
@@ -248,8 +252,10 @@ public final class DexterClickGuiScreen extends Screen {
                 int idx=scroll+(int)((my-top)/rowH);
                 if(idx>=0&&idx<keys.length){
                     int rowY=top+(idx-scroll)*rowH;
-                    if(tab==0 && inside(mx,my,cx+cw-112,rowY+8,60,22)){selectedModule=keys[idx];waitingForBind=true;return true;}
-                    if(tab==0 && inside(mx,my,cx+cw-143,rowY+8,25,22)){selectedModule=keys[idx];tab=4;scroll=0;return true;}
+                    if(tab!=2 || idx<8){
+                        if(inside(mx,my,cx+cw-112,rowY+8,60,22)){selectedModule=keys[idx];waitingForBind=true;return true;}
+                        if(inside(mx,my,cx+cw-143,rowY+8,25,22)){selectedModule=keys[idx];tab=4;scroll=0;return true;}
+                    }
                     if(mx<cx+cw-150){toggleKey(keys[idx]);DexterClient.saveConfig();return true;}
                 }
             }
