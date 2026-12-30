@@ -21,7 +21,7 @@ public final class DexterSettings {
     // Per-module values exposed in each module's settings panel.
     public int gammaLevel = 85, zoomLevel = 35, espRange = 64, tracerWidth = 2;
     public int particleAmount = 50, animationSpeed = 60, glowStrength = 65;
-    public int viewModelX = 0, viewModelY = 0, viewModelZ = 0;
+    public int viewModelX = 50, viewModelY = 50, viewModelZ = 50;
     public int accent = 0xFF9B72FF;
 
     public void load(Properties p) {
