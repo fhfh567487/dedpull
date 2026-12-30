@@ -100,7 +100,6 @@ public final class DexterClickGuiScreen extends Screen {
             case 2 -> renderEffects(c,cx,top,cw,mx,my);
             case 3 -> renderTheme(c,cx,top,cw);
             case 4 -> renderModuleSettings(c,cx,top,cw);
-            case 4 -> renderModuleSettings(c,cx,top,cw);
         }
         c.fill(cx,py+h-31,x+w-18,py+h-30,0x263D4050);
         c.drawText(textRenderer,"PROFESSIONAL DEXTER CLIENT",cx,py+h-20,0xFF686D7D,false);
