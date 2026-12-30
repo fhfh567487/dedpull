@@ -19,7 +19,7 @@ public final class DexterClickGuiScreen extends Screen {
         {"Ambience","Sky","TimeChanger","Fog","BlockHighlights","WorldParticles","HitParticles","DamageTint"},
         {"Hands","ViewModel","Zoom","ThirdPerson","CameraShake","MotionBlur"}
     };
-    private static final String[][] VISUAL_GROUPS={{"RENDER","VISUALS","WORLD"},{"AMBIENCE","POST EFFECTS"},{"HANDS","CAMERA"}};
+    private static final String[] VISUAL_GROUPS={"RENDER","AMBIENCE","HANDS"};
     private static final String[][] HUD_KEYS={
         {"hudEnabled","watermark","arrayList","coordinates","fps","ping"},
         {"armorStatus","potionEffects","durability","speed","direction","biome","clock"},
@@ -30,7 +30,7 @@ public final class DexterClickGuiScreen extends Screen {
         {"Armor","Effects","Durability","Speed","Direction","Biome","Clock"},
         {"Hotkeys","Crosshair","Notifications"}
     };
-    private static final String[][] HUD_GROUPS={{"HUD","INFO"},{"PLAYER INFO"},{"OVERLAYS"}};
+    private static final String[] HUD_GROUPS={"HUD / INFO","PLAYER INFO","OVERLAYS"};
     private static final String[][] FX_KEYS={
         {"glow","particles","inventoryBlur","menuBlur"},
         {"smoothAnimations","compactMode","shadows","roundedPanels"},
@@ -41,7 +41,7 @@ public final class DexterClickGuiScreen extends Screen {
         {"SmoothAnimations","CompactMode","Shadows","RoundedPanels"},
         {"DamageTint","HitParticles","WorldParticles","Ambience"}
     };
-    private static final String[][] FX_GROUPS={{"POST EFFECTS","BLUR"},{"INTERFACE","ANIMATION"},{"WORLD EFFECTS"}};
+    private static final String[] FX_GROUPS={"POST EFFECTS / BLUR","INTERFACE","WORLD EFFECTS"};
 
     private int tab, x, y, w, h;
     private long openedAt;
@@ -106,7 +106,7 @@ public final class DexterClickGuiScreen extends Screen {
         int gap=11,colW=(contentW-gap*2)/3;
         String[][] keys=tab==0?VISUAL_KEYS:tab==1?HUD_KEYS:FX_KEYS;
         String[][] names=tab==0?VISUAL_NAMES:tab==1?HUD_NAMES:FX_NAMES;
-        String[][] groups=tab==0?VISUAL_GROUPS:tab==1?HUD_GROUPS:FX_GROUPS;
+        String[] groups=tab==0?VISUAL_GROUPS:tab==1?HUD_GROUPS:FX_GROUPS;
         for(int col=0;col<3;col++){
             int cx=contentX+col*(colW+gap);
             renderColumn(c,cx,contentY,colW,keys[col],names[col],groups[col],mx,my,now);
