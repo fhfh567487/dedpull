@@ -30,7 +30,7 @@ public final class HudRenderer {
         }
         int line=10;
         if(s.speed){String v=String.format(java.util.Locale.ROOT,"SPEED  %.1f m/s",p.getVelocity().horizontalLength()*20.0);drawRight(c,client,v,right,88);}
-        if(s.direction){String v="FACING  "+p.getHorizontalFacing().getName().toUpperCase(java.util.Locale.ROOT);drawRight(c,client,v,right,114);}
+        if(s.direction){String v="FACING  "+p.getHorizontalFacing().toString().toUpperCase(java.util.Locale.ROOT);drawRight(c,client,v,right,114);}
         if(s.clock){String v="TIME  "+LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"));drawRight(c,client,v,right,140);}
         if(s.durability){
             var stack=p.getMainHandStack();
