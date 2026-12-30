@@ -64,7 +64,30 @@ public final class DexterClient implements ClientModInitializer {
                 }
             }
             if(client.player!=null) {
-                if(SETTINGS.fullBright || SETTINGS.gamma) client.options.getGamma().setValue(Math.max(client.options.getGamma().getValue(),SETTINGS.gammaLevel/100.0));
+                boolean bright=SETTINGS.fullBright||SETTINGS.gamma;
+                if(bright){
+                    if(originalGamma==null) originalGamma=client.options.getGamma().getValue();
+                    client.options.getGamma().setValue(SETTINGS.fullBright?1.0:Math.max(0.0,Math.min(1.0,SETTINGS.gammaLevel/100.0)));
+                }else if(originalGamma!=null){
+                    client.options.getGamma().setValue(originalGamma);
+                    originalGamma=null;
+                }
+                if(SETTINGS.zoom){
+                    if(originalFov==null) originalFov=client.options.getFov().getValue();
+                    client.options.getFov().setValue(Math.max(10,Math.min(110,SETTINGS.zoomLevel)));
+                }else if(originalFov!=null){
+                    client.options.getFov().setValue(originalFov);
+                    originalFov=null;
+                }
+                if(SETTINGS.thirdPerson&&!perspectiveApplied){
+                    originalPerspective=client.options.getPerspective();
+                    client.options.setPerspective(Perspective.THIRD_PERSON_BACK);
+                    perspectiveApplied=true;
+                }else if(!SETTINGS.thirdPerson&&perspectiveApplied){
+                    if(originalPerspective!=null)client.options.setPerspective(originalPerspective);
+                    originalPerspective=null;
+                    perspectiveApplied=false;
+                }
             }
         });
     }
