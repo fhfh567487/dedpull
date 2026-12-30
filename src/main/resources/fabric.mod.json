@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "dexter",
+  "version": "${version}",
+  "name": "Professional Dexter Client",
+  "description": "A lightweight client-side HUD and Click GUI for Minecraft 1.21.11.",
+  "authors": ["Dexter"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.dexter.client.DexterClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
