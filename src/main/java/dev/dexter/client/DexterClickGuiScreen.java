@@ -188,7 +188,7 @@ public final class DexterClickGuiScreen extends Screen {
         int contentX=x+20,contentY=y+110,contentW=w-40,gap=11,colW=(contentW-gap*2)/3;
         String[][] keys=tab==0?VISUAL_KEYS:tab==1?HUD_KEYS:FX_KEYS;
         String[][] names=tab==0?VISUAL_NAMES:tab==1?HUD_NAMES:FX_NAMES;
-        String[][] groups=tab==0?VISUAL_GROUPS:tab==1?HUD_GROUPS:FX_GROUPS;
+        String[] groups=tab==0?VISUAL_GROUPS:tab==1?HUD_GROUPS:FX_GROUPS;
         for(int col=0;col<3;col++){
             int cx=contentX+col*(colW+gap),top=contentY;
             int cardH=34+keys[col].length*29+10;
