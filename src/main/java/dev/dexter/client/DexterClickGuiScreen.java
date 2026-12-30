@@ -31,7 +31,9 @@ public final class DexterClickGuiScreen extends Screen {
     };
     private int tab, x, y, w, h, scroll;
     private long openedAt;
-    private boolean draggingGlow, draggingSpeed, draggingGamma, draggingZoom;\n    private String selectedModule = "fullBright";\n    private boolean waitingForBind;
+    private boolean draggingGlow, draggingSpeed, draggingGamma, draggingZoom;
+    private String selectedModule = "fullBright";
+    private boolean waitingForBind;
 
     public DexterClickGuiScreen() { super(Text.literal("Professional Dexter Client")); }
 
@@ -97,7 +99,8 @@ public final class DexterClickGuiScreen extends Screen {
             case 1 -> renderHud(c,cx,top,cw,mx,my);
             case 2 -> renderEffects(c,cx,top,cw,mx,my);
             case 3 -> renderTheme(c,cx,top,cw);
-            case 4 -> renderModuleSettings(c,cx,top,cw);\n            case 4 -> renderModuleSettings(c,cx,top,cw);
+            case 4 -> renderModuleSettings(c,cx,top,cw);
+            case 4 -> renderModuleSettings(c,cx,top,cw);
         }
         c.fill(cx,py+h-31,x+w-18,py+h-30,0x263D4050);
         c.drawText(textRenderer,"PROFESSIONAL DEXTER CLIENT",cx,py+h-20,0xFF686D7D,false);
@@ -120,7 +123,9 @@ public final class DexterClickGuiScreen extends Screen {
             c.drawText(textRenderer,MODULE_DESC[n],cx+12,yy+21,MUTED,false);
             toggle(c,cx+cw-47,yy+9,on);
             bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);
-            settingsButton(c,cx+cw-143,yy+8,mx,my);\n            bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);\n            settingsButton(c,cx+cw-143,yy+8,mx,my);
+            settingsButton(c,cx+cw-143,yy+8,mx,my);
+            bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);
+            settingsButton(c,cx+cw-143,yy+8,mx,my);
         }
         if(max>0){
             int trackX=cx+cw-3, trackH=bottom-top;
