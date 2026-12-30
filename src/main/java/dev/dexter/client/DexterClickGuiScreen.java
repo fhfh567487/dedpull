@@ -31,7 +31,7 @@ public final class DexterClickGuiScreen extends Screen {
     };
     private int tab, x, y, w, h, scroll;
     private long openedAt;
-    private boolean draggingGlow, draggingSpeed, draggingGamma, draggingZoom;
+    private boolean draggingGlow, draggingSpeed, draggingGamma, draggingZoom;\n    private String selectedModule = "fullBright";\n    private boolean waitingForBind;
 
     public DexterClickGuiScreen() { super(Text.literal("Professional Dexter Client")); }
 
@@ -96,7 +96,7 @@ public final class DexterClickGuiScreen extends Screen {
             case 0 -> renderModuleList(c,cx,top,cw,bottom,mx,my);
             case 1 -> renderHud(c,cx,top,cw,mx,my);
             case 2 -> renderEffects(c,cx,top,cw,mx,my);
-            case 3 -> renderTheme(c,cx,top,cw);
+            case 3 -> renderTheme(c,cx,top,cw);\n            case 4 -> renderModuleSettings(c,cx,top,cw);
         }
         c.fill(cx,py+h-31,x+w-18,py+h-30,0x263D4050);
         c.drawText(textRenderer,"PROFESSIONAL DEXTER CLIENT",cx,py+h-20,0xFF686D7D,false);
@@ -117,7 +117,7 @@ public final class DexterClickGuiScreen extends Screen {
             c.fill(cx+1,yy+1,cx+3,yy+37,on?DexterClient.SETTINGS.accent:0xFF353947);
             c.drawTextWithShadow(textRenderer,MODULES[n],cx+12,yy+6,WHITE);
             c.drawText(textRenderer,MODULE_DESC[n],cx+12,yy+21,MUTED,false);
-            toggle(c,cx+cw-47,yy+9,on);
+            toggle(c,cx+cw-47,yy+9,on);\n            bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);\n            settingsButton(c,cx+cw-143,yy+8,mx,my);
         }
         if(max>0){
             int trackX=cx+cw-3, trackH=bottom-top;
@@ -232,8 +232,9 @@ public final class DexterClickGuiScreen extends Screen {
     @Override public boolean mouseClicked(Click click,boolean doubled){
         if(click.button()!=0)return super.mouseClicked(click,doubled);
         double mx=click.x(),my=click.y();
-        if(inside(mx,my,x+w-34,y+8,25,25)){close();return true;}
+        if(inside(mx,my,x+w-34,y+8,25,25)){close();return true;}\n        if(waitingForBind) return true;
         int nx=x+16,ny=y+66;for(int i=0;i<TABS.length;i++)if(inside(mx,my,nx,ny+i*36,128,29)){tab=i;scroll=0;return true;}
+        if(tab==4){handleModuleSettingsClick(mx,my);return true;}
         int cx=x+164,cw=w-184,top=y+108,bottom=y+h-39;
         if(tab==0||tab==1||tab==2){
             String[] keys=tab==0?MODULE_KEYS:tab==1?new String[]{"hudEnabled","watermark","coordinates","fps","armorStatus","arrayList","potionEffects","keystrokes","crosshair","notifications","ping","speed","biome","direction","clock","durability"}:
@@ -241,7 +242,12 @@ public final class DexterClickGuiScreen extends Screen {
             int rowH=43,visible=Math.max(1,(bottom-top)/rowH),max=Math.max(0,keys.length-visible);
             if(inside(mx,my,cx,top,cw,bottom-top)){
                 int idx=scroll+(int)((my-top)/rowH);
-                if(idx>=0&&idx<keys.length){toggleKey(keys[idx]);return true;}
+                if(idx>=0&&idx<keys.length){
+                    int rowY=top+(idx-scroll)*rowH;
+                    if(tab==0 && inside(mx,my,cx+cw-112,rowY+8,60,22)){selectedModule=keys[idx];waitingForBind=true;return true;}
+                    if(tab==0 && inside(mx,my,cx+cw-143,rowY+8,25,22)){selectedModule=keys[idx];tab=4;scroll=0;return true;}
+                    if(mx<cx+cw-150){toggleKey(keys[idx]);DexterClient.saveConfig();return true;}
+                }
             }
             if(tab==2){
                 int idx=scroll+(int)((my-top)/43);
@@ -252,6 +258,51 @@ public final class DexterClickGuiScreen extends Screen {
         if(tab==3){int[] colors={0xFF9B72FF,0xFF65A9FF,0xFF55D6B0,0xFFFFB45E,0xFFFF6F91,0xFFE7E9F2};int cell=Math.max(48,cw/6);
             for(int i=0;i<colors.length;i++)if(inside(mx,my,cx+i*cell,top+24,42,42)){DexterClient.SETTINGS.accent=colors[i];return true;}}
         return super.mouseClicked(click,doubled);
+    }
+    @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input){
+        if(waitingForBind){
+            if(input.key()==256){waitingForBind=false;return true;}
+            DexterClient.setBinding(selectedModule,input.key(),input.scancode());
+            waitingForBind=false;
+            return true;
+        }
+        return super.keyPressed(input);
+    }
+    private void bindButton(DrawContext c,int bx,int by,String key,int mx,int my){
+        rounded(c,bx,by,60,22,5,inside(mx,my,bx,by,60,22)?0xFF393349:0xFF252936);
+        String label=waitingForBind&&selectedModule.equals(key)?"PRESS":DexterClient.keyName(key);
+        int tw=textRenderer.getWidth(label);
+        c.drawText(textRenderer,label,bx+(60-tw)/2,by+7,0xFFE2DDF2,false);
+    }
+    private void settingsButton(DrawContext c,int bx,int by,int mx,int my){
+        rounded(c,bx,by,25,22,5,inside(mx,my,bx,by,25,22)?0xFF393349:0xFF252936);
+        c.drawText(textRenderer,"⚙",bx+7,by+6,DexterClient.SETTINGS.accent,false);
+    }
+    private void renderModuleSettings(DrawContext c,int cx,int top,int cw){
+        String label=selectedModule.replaceAll("([A-Z])"," $1");
+        c.drawTextWithShadow(textRenderer,label,cx,top,WHITE);
+        c.drawText(textRenderer,"MODULE OPTIONS  /  KEY: "+DexterClient.keyName(selectedModule),cx,top+17,MUTED,false);
+        int yy=top+43;
+        String[] names={"Gamma level","Zoom strength","ESP render distance","Tracer width","Particle amount"};
+        String[] fields={"gammaLevel","zoomLevel","espRange","tracerWidth","particleAmount"};
+        for(int i=0;i<fields.length;i++){
+            int v=getInt(fields[i]);
+            slider(c,cx,yy+i*48,cw,names[i],v);
+        }
+        c.drawText(textRenderer,"Changes are saved automatically.",cx,yy+5*48+8,MUTED,false);
+    }
+    private int getInt(String field){
+        try{return DexterClient.SETTINGS.getClass().getField(field).getInt(DexterClient.SETTINGS);}catch(Exception e){return 0;}
+    }
+    private void setInt(String field,int value){
+        try{DexterClient.SETTINGS.getClass().getField(field).setInt(DexterClient.SETTINGS,value);DexterClient.saveConfig();}catch(Exception ignored){}
+    }
+    private void handleModuleSettingsClick(double mx,double my){
+        int cx=x+164,cw=w-184,top=y+108,yy=top+43;
+        if(!inside(mx,my,cx,top+43,cw,5*48))return;
+        int idx=(int)((my-yy)/48);
+        String[] fields={"gammaLevel","zoomLevel","espRange","tracerWidth","particleAmount"};
+        if(idx>=0&&idx<fields.length)setInt(fields[idx],value(mx,cx,cw));
     }
     @Override public boolean mouseScrolled(double mx,double my,double horizontal,double vertical){
         if(inside(mx,my,x+150,y+100,w-165,h-135)){scroll=Math.max(0,scroll-(int)Math.signum(vertical)*3);return true;}
