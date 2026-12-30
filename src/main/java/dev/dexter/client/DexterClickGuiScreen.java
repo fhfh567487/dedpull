@@ -8,7 +8,7 @@ import net.minecraft.text.Text;
 public final class DexterClickGuiScreen extends Screen {
     private static final int BG = 0xF20A0B11, CARD = 0xE51A1D29;
     private static final int MUTED = 0xFF85899B, WHITE = 0xFFF2F1F7;
-    private static final String[] TABS = {"Modules", "HUD", "Effects", "Theme"};
+    private static final String[] TABS = {"Modules", "HUD", "Effects", "Theme", "Module settings"};
     private static final String[] MODULES = {
         "Fullbright","Gamma control","Entity ESP","Item ESP","Block ESP","Tracers","Nametags",
         "Entity outline","Damage tint","Hit particles","World particles","Weather visuals",
@@ -96,7 +96,8 @@ public final class DexterClickGuiScreen extends Screen {
             case 0 -> renderModuleList(c,cx,top,cw,bottom,mx,my);
             case 1 -> renderHud(c,cx,top,cw,mx,my);
             case 2 -> renderEffects(c,cx,top,cw,mx,my);
-            case 3 -> renderTheme(c,cx,top,cw);\n            case 4 -> renderModuleSettings(c,cx,top,cw);
+            case 3 -> renderTheme(c,cx,top,cw);
+            case 4 -> renderModuleSettings(c,cx,top,cw);\n            case 4 -> renderModuleSettings(c,cx,top,cw);
         }
         c.fill(cx,py+h-31,x+w-18,py+h-30,0x263D4050);
         c.drawText(textRenderer,"PROFESSIONAL DEXTER CLIENT",cx,py+h-20,0xFF686D7D,false);
@@ -117,7 +118,9 @@ public final class DexterClickGuiScreen extends Screen {
             c.fill(cx+1,yy+1,cx+3,yy+37,on?DexterClient.SETTINGS.accent:0xFF353947);
             c.drawTextWithShadow(textRenderer,MODULES[n],cx+12,yy+6,WHITE);
             c.drawText(textRenderer,MODULE_DESC[n],cx+12,yy+21,MUTED,false);
-            toggle(c,cx+cw-47,yy+9,on);\n            bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);\n            settingsButton(c,cx+cw-143,yy+8,mx,my);
+            toggle(c,cx+cw-47,yy+9,on);
+            bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);
+            settingsButton(c,cx+cw-143,yy+8,mx,my);\n            bindButton(c,cx+cw-112,yy+8,MODULE_KEYS[n],mx,my);\n            settingsButton(c,cx+cw-143,yy+8,mx,my);
         }
         if(max>0){
             int trackX=cx+cw-3, trackH=bottom-top;
@@ -232,7 +235,8 @@ public final class DexterClickGuiScreen extends Screen {
     @Override public boolean mouseClicked(Click click,boolean doubled){
         if(click.button()!=0)return super.mouseClicked(click,doubled);
         double mx=click.x(),my=click.y();
-        if(inside(mx,my,x+w-34,y+8,25,25)){close();return true;}\n        if(waitingForBind) return true;
+        if(inside(mx,my,x+w-34,y+8,25,25)){close();return true;}
+        if(waitingForBind) return true;
         int nx=x+16,ny=y+66;for(int i=0;i<TABS.length;i++)if(inside(mx,my,nx,ny+i*36,128,29)){tab=i;scroll=0;return true;}
         if(tab==4){handleModuleSettingsClick(mx,my);return true;}
         int cx=x+164,cw=w-184,top=y+108,bottom=y+h-39;
