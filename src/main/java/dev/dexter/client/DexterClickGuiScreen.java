@@ -126,28 +126,29 @@ public final class DexterClickGuiScreen extends Screen {
 
     private void renderColumn(DrawContext c,int cx,int top,int cw,String[] keys,String[] names,String group,int mx,int my,long now){
         int rows=keys.length;
-        int cardH=34+rows*29+10;
+        int rowH=Math.min(29,Math.max(19,(h-215)/Math.max(1,rows)));
+        int cardH=34+rows*rowH+10;
         rounded(c,cx,top,cw,cardH,14,0xB91A1D28);
         rounded(c,cx,top,cw,31,13,0xFF202431);
         rounded(c,cx+1,top+24,cw-2,8,3,0xFF202431);
         c.drawText(textRenderer,group,cx+12,top+12,0xFFB7AFCB,false);
         c.drawText(textRenderer,String.format("%02d",rows),cx+cw-29,top+12,0xFF777B8B,false);
         for(int i=0;i<rows;i++){
-            int ry=top+35+i*29;
+            int ry=top+35+i*rowH;
             boolean on=get(keys[i]),hover=inside(mx,my,cx+5,ry-2,cw-10,27);
             if(hover)rounded(c,cx+5,ry-2,cw-10,27,7,CARD_HOVER);
             c.drawText(textRenderer,names[i],cx+12,ry+7,on?WHITE:0xFFB1B4C0,false);
             int toggleX=cx+cw-36;
-            rounded(c,cx+cw-106,ry+3,48,20,7,0xFF292D39);
+            rounded(c,cx+cw-106,ry+(rowH-20)/2,48,20,7,0xFF292D39);
             String bind=DexterClient.keyName(keys[i]);
             if(bind.length()>7)bind=bind.substring(0,7);
             int bw=textRenderer.getWidth(bind);
-            c.drawText(textRenderer,bind,cx+cw-82-bw/2,ry+9,0xFF9FA3B2,false);
-            rounded(c,cx+cw-53,ry+3,18,20,6,hover?0xFF373346:0xFF292D39);
-            c.drawText(textRenderer,"...",cx+cw-51,ry+9,0xFFB9B2CC,false);
-            rounded(c,toggleX,ry+5,30,16,8,on?DexterClient.SETTINGS.accent:0xFF3B3F4B);
-            rounded(c,on?toggleX+16:toggleX+2,ry+7,12,12,6,0xFFF4F2F8);
-            if(on)c.fill(cx+5,ry+5,cx+7,ry+19,DexterClient.SETTINGS.accent);
+            c.drawText(textRenderer,bind,cx+cw-82-bw/2,ry+(rowH-8)/2,0xFF9FA3B2,false);
+            rounded(c,cx+cw-53,ry+(rowH-20)/2,18,20,6,hover?0xFF373346:0xFF292D39);
+            c.drawText(textRenderer,"...",cx+cw-51,ry+(rowH-8)/2,0xFFB9B2CC,false);
+            rounded(c,toggleX,ry+(rowH-16)/2,30,16,8,on?DexterClient.SETTINGS.accent:0xFF3B3F4B);
+            rounded(c,on?toggleX+16:toggleX+2,ry+(rowH-12)/2,12,12,6,0xFFF4F2F8);
+            if(on)c.fill(cx+5,ry+(rowH-14)/2,cx+7,ry+(rowH+14)/2,DexterClient.SETTINGS.accent);
         }
     }
 
@@ -191,15 +192,16 @@ public final class DexterClickGuiScreen extends Screen {
         String[] groups=tab==0?VISUAL_GROUPS:tab==1?HUD_GROUPS:FX_GROUPS;
         for(int col=0;col<3;col++){
             int cx=contentX+col*(colW+gap),top=contentY;
-            int cardH=34+keys[col].length*29+10;
+            int rowH=Math.min(29,Math.max(19,(h-215)/Math.max(1,keys[col].length)));
+            int cardH=34+keys[col].length*rowH+10;
             if(!inside(mx,my,cx,top,cwSafe(colW),cardH))continue;
-            int idx=(int)((my-(top+35))/29);
+            int idx=(int)((my-(top+35))/rowH);
             if(idx<0||idx>=keys[col].length)continue;
-            int ry=top+35+idx*29;
+            int ry=top+35+idx*rowH;
             String key=keys[col][idx];
-            if(inside(mx,my,cx+colW-106,ry+3,48,20)){selectedModule=key;waitingForBind=true;return true;}
-            if(inside(mx,my,cx+colW-53,ry+3,18,20)){selectedModule=key;tab=3;return true;}
-            if(inside(mx,my,cx+colW-39,ry+2,36,23)||inside(mx,my,cx+5,ry-2,colW-45,27)){toggle(key);return true;}
+            if(inside(mx,my,cx+colW-106,ry+(rowH-20)/2,48,20)){selectedModule=key;waitingForBind=true;return true;}
+            if(inside(mx,my,cx+colW-53,ry+(rowH-20)/2,18,20)){selectedModule=key;tab=3;return true;}
+            if(inside(mx,my,cx+colW-39,ry,36,rowH)||inside(mx,my,cx+5,ry-2,colW-45,rowH+4)){toggle(key);return true;}
         }
         return super.mouseClicked(click,doubled);
     }
