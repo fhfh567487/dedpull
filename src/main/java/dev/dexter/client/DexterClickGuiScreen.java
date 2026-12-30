@@ -264,12 +264,12 @@ public final class DexterClickGuiScreen extends Screen {
             }
             if(tab==2){
                 int idx=scroll+(int)((my-top)/43);
-                if(idx==8&&inside(mx,my,cx,top+(idx-scroll)*43,cw,38)){DexterClient.SETTINGS.glowStrength=value(mx,cx,cw);return true;}
-                if(idx==9&&inside(mx,my,cx,top+(idx-scroll)*43,cw,38)){DexterClient.SETTINGS.animationSpeed=value(mx,cx,cw);return true;}
+                if(idx==8&&inside(mx,my,cx,top+(idx-scroll)*43,cw,38)){DexterClient.SETTINGS.glowStrength=value(mx,cx,cw);DexterClient.saveConfig();return true;}
+                if(idx==9&&inside(mx,my,cx,top+(idx-scroll)*43,cw,38)){DexterClient.SETTINGS.animationSpeed=value(mx,cx,cw);DexterClient.saveConfig();return true;}
             }
         }
         if(tab==3){int[] colors={0xFF9B72FF,0xFF65A9FF,0xFF55D6B0,0xFFFFB45E,0xFFFF6F91,0xFFE7E9F2};int cell=Math.max(48,cw/6);
-            for(int i=0;i<colors.length;i++)if(inside(mx,my,cx+i*cell,top+24,42,42)){DexterClient.SETTINGS.accent=colors[i];return true;}}
+            for(int i=0;i<colors.length;i++)if(inside(mx,my,cx+i*cell,top+24,42,42)){DexterClient.SETTINGS.accent=colors[i];DexterClient.saveConfig();return true;}}
         return super.mouseClicked(click,doubled);
     }
     @Override public boolean keyPressed(net.minecraft.client.input.KeyInput input){
